@@ -47,6 +47,15 @@ class HomeScreen extends StatelessWidget {
             tooltip: 'Decrement',
             child: const Icon(Icons.remove),
           ),
+          const SizedBox(height: 10),
+          FloatingActionButton(
+            heroTag: "btn3",
+            onPressed: () {
+              context.read<CounterBloc>().add(ClearCounter());
+            },
+            tooltip: 'Clear',
+            child: const Icon(Icons.refresh),
+          ),
         ],
       ),
     );

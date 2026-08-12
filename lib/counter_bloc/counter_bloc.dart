@@ -12,5 +12,9 @@ class CounterBloc extends Bloc<CounterEvent, CounterState> {
     on<DecrementCounter>((event, emit) {
       emit(CounterState(counterValue: state.counterValue - 1));
     });
+
+    on<ClearCounter>((event, emit) {
+      emit(const CounterState(counterValue: 0));
+    });
   }
 }
